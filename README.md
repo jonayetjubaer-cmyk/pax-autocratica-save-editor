@@ -7,15 +7,20 @@ Unofficial, binary-only Windows save editor for **Pax Autocratica**.
 
 ## Download
 
-### Latest beta: v0.5.0-beta.10
+### Latest beta: v0.5.1-beta.2
 
-[Download PaxSaveEditor.exe](https://github.com/jonayetjubaer-cmyk/pax-autocratica-save-editor/releases/download/v0.5.0-beta.10/PaxSaveEditor.exe)
+[Download PaxSaveEditor.exe](https://github.com/jonayetjubaer-cmyk/pax-autocratica-save-editor/releases/download/v0.5.1-beta.2/PaxSaveEditor.exe)
+
+[Download the complete ZIP package](https://github.com/jonayetjubaer-cmyk/pax-autocratica-save-editor/releases/download/v0.5.1-beta.2/PaxSaveEditor-v0.5.1-beta.2-win-x64.zip)
 
 Also available on [Nexus Mods](https://www.nexusmods.com/paxautocratica/mods/18).
 
-This beta adds owned weapon and armor editing, soldier rarity promotion and
-bulk roster edits, and clearer upgrade-material descriptions with a Blue+
-ingredient quick set. It also includes the persistent base-storage fix.
+This beta fixes missing storage records blocking soldier loading, isolates tab
+loading failures, and checks every offered inventory identifier against game
+`0.198.0.209838` / Steam build `27032742`: **374 resources, 108 weapons,
+8 consumables, and 1,752 equipment bonus-stat variants**. It removes 40 nonexistent
+trade-good choices, prevents resource additions overwriting building-linked
+storage, and fixes resource identity allocation. See the [release notes](https://github.com/jonayetjubaer-cmyk/pax-autocratica-save-editor/releases/tag/v0.5.1-beta.2).
 
 ### Stable: v0.3.0
 
@@ -26,10 +31,12 @@ Direct stable download:
 [PaxSaveEditor.exe](https://github.com/jonayetjubaer-cmyk/pax-autocratica-save-editor/releases/latest/download/PaxSaveEditor.exe)
 
 > **Compatibility:** v0.3.0 was confirmed in-game with Pax Autocratica build
-> `0.195.x`. The existing beta.10 integration harness passes against a local
-> save copy, including equipment, soldier rarity, bulk edits, and pre-transfer
-> and post-transfer storage checks. This does not establish compatibility with
-> every newer Early Access build. v0.2.0 must not be used.
+> `0.195.x`. Beta 0.5.1-beta.2 checks identifiers and required inventory fields
+> against `0.198.0.209838`. Full-catalog creation, identity uniqueness, linked
+> storage preservation, integration, and WPF compatibility checks pass on private
+> test copies; the source save is unchanged. The real test save uses schema
+> `0.195.0.201228`; gameplay of every addition in a running current-patch game
+> has not been verified. v0.2.0 must not be used.
 
 ## Features
 
@@ -66,12 +73,17 @@ Direct stable download:
 
 1. Close Pax Autocratica completely.
 2. Download `PaxSaveEditor.exe` from Releases.
-3. Run the executable. It automatically locates the newest save.
+3. Extract the ZIP if using the package, then run the executable. It locates the newest save.
 4. Open **Resources** to edit credits, skill points, and inventory quantities.
 5. Select **Save resources & skill points**. A backup is created automatically.
 6. Open **Soldiers** to edit, promote, heal, bulk-update, or duplicate home-station soldiers.
 7. Open **Add items** to add verified weapons or consumables.
 8. Open **Equipment** to edit owned weapon and armor rarity, level, and bonus stats.
+
+Soldiers load automatically from the selected home-station roster. If the roster
+is empty, load your base in the game, save and exit, then Browse to that save and
+Reload. Missing resource `4353001` means plant material; the field now shows
+Unavailable and is skipped on save while other sections continue loading.
 
 Backups are stored under:
 
@@ -98,3 +110,4 @@ See [LICENSE.txt](LICENSE.txt) for the complete terms.
 
 Pax Autocratica and its assets are trademarks of their respective owners. This
 project is not affiliated with or endorsed by the game's developer or publisher.
+
